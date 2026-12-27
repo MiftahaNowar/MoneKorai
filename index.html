@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4F46E5">
+<title>MoneKorai — Medicine Companion</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#172033;--muted:#718096;--line:#e8eaf2;--bg:#f5f6fc;--card:#fff;--primary:#5148e5;--primary2:#766df2;--green:#0f9f78;--red:#dc5454;--amber:#d58a16;--shadow:0 12px 35px rgba(36,42,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.topbar{background:linear-gradient(115deg,#3931b8,#7168f2);color:white;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:#ffffff24;display:grid;place-items:center;font-size:24px}.brand h1{font-size:21px;margin:0;letter-spacing:-.4px}.brand p{margin:3px 0 0;color:#e5e4ff;font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.top-btn{background:#ffffff20;color:white;border:1px solid #ffffff40;padding:10px 13px;border-radius:12px;font-weight:650;font-size:13px}.top-btn:hover{background:#ffffff32}
+main{max-width:1120px;margin:28px auto;padding:0 20px 50px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.welcome h2{font-size:25px;letter-spacing:-.7px;margin:0}.welcome p{color:var(--muted);margin:6px 0 0;font-size:14px}.today-pill{background:#eeedff;color:#5148d9;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:750;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#f0efff}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:10px}.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h3{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted);margin:4px 0 0}.primary{background:var(--primary);color:white;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:750;box-shadow:0 5px 13px #5148e533}.primary:hover{background:#4038cb}.secondary{background:#f0efff;color:#5148d9;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}.med-list{display:grid;gap:11px}.med{border:1px solid var(--line);border-radius:15px;padding:15px;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}.med-icon{width:42px;height:42px;border-radius:13px;background:#eeedff;display:grid;place-items:center;font-size:21px}.med h4{margin:0;font-size:14px}.med .meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}.med-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:end}.small-btn{padding:8px 10px;border-radius:9px;font-size:11px;font-weight:750;background:#f1f3f8;color:#4b5568}.small-btn.done{background:#e5f8f1;color:#07835f}.small-btn.del{background:#fff0f0;color:#c34b4b}.alert{font-size:11px;font-weight:700;margin-top:6px;color:var(--amber)}.alert.danger{color:var(--red)}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed #d8dbea;border-radius:14px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.calendar-title{display:flex;align-items:center;gap:10px}.month-nav{display:flex;gap:5px}.month-nav button{background:#f2f3f9;color:#4d5570;border-radius:8px;width:29px;height:29px;font-size:17px}.month-label{font-size:13px;font-weight:750;min-width:115px;text-align:center}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.weekday{font-size:10px;color:#9aa1b2;padding:6px 0;font-weight:750}.day{min-height:39px;border-radius:10px;background:#f7f8fc;color:#465066;font-size:11px;display:grid;place-items:center;position:relative}.day.muted{color:#c3c7d2;background:transparent}.day.today{outline:2px solid #746bf0;color:#5148d9;font-weight:800}.day.has{background:#eeedff;color:#5148d9;font-weight:800}.day.selected{background:var(--primary);color:white}.day .dot{width:4px;height:4px;border-radius:50%;background:currentColor;position:absolute;bottom:5px}.agenda{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.agenda h4{font-size:12px;margin:0 0 9px}.agenda-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:12px}.agenda-item span:last-child{color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:11px;color:#596276;font-weight:750;margin-bottom:6px}.field input{width:100%;border:1px solid #e0e3ed;border-radius:10px;padding:11px 12px;background:#fbfcff;color:var(--ink);outline:none}.field input:focus{border-color:#8179f5;box-shadow:0 0 0 3px #8179f51a}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:end;margin-top:14px}.notice{background:#f4f5ff;border-radius:12px;padding:11px 12px;color:#6661a8;font-size:11px;line-height:1.5;margin-top:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202640;color:white;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:10}.footer{text-align:center;color:#9aa1b2;font-size:11px;padding:5px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}.topbar{padding:17px 20px}.top-actions{flex-wrap:wrap;justify-content:end}}
+@media(max-width:480px){main{padding:0 13px 35px;margin-top:20px}.panel{padding:15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.med{grid-template-columns:38px 1fr}.med-icon{width:38px;height:38px}.med-actions{grid-column:2;justify-content:start}.brand h1{font-size:18px}.top-btn{padding:9px;font-size:11px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">💊</div><div><h1>MoneKorai</h1><p>Your little medicine companion</p></div></div>
+ <div class="top-actions"><button class="top-btn" id="notifyBtn">🔔 Enable alerts</button><button class="top-btn" id="icsBtn">＋ Export calendar</button></div>
+</header>
+<main>
+ <section class="welcome"><div><h2 id="greeting">Good evening 👋</h2><p>Stay on track with your medicines, one day at a time.</p></div><div class="today-pill" id="datePill"></div></section>
+ <section class="stats">
+  <div class="stat"><div class="stat-top"><span>MY MEDICINES</span><span class="stat-icon">💊</span></div><strong id="totalStat">0</strong><small>Active medicines</small></div>
+  <div class="stat"><div class="stat-top"><span>TODAY'S DOSES</span><span class="stat-icon">⏰</span></div><strong id="doseStat">0</strong><small id="doseSub">Scheduled today</small></div>
+  <div class="stat"><div class="stat-top"><span>COMPLETED</span><span class="stat-icon">✓</span></div><strong id="doneStat">0</strong><small>Marked as taken today</small></div>
+  <div class="stat"><div class="stat-top"><span>NEEDS ATTENTION</span><span class="stat-icon">⚠️</span></div><strong id="alertStat">0</strong><small>Low stock or expired</small></div>
+ </section>
+ <div class="layout">
+  <section>
+   <div class="panel">
+    <div class="panel-head"><div><h3>Medicine schedule</h3><p class="sub">Manage your daily doses</p></div><button class="primary" id="showForm">＋ Add medicine</button></div>
+    <div id="medList" class="med-list"></div>
+   </div>
+   <div class="panel" id="formPanel" hidden>
+    <div class="panel-head"><div><h3 id="formTitle">Add a medicine</h3><p class="sub">Enter the details below</p></div><button class="small-btn" id="closeForm">✕ Close</button></div>
+    <form id="medicineForm">
+     <div class="form-grid">
+      <div class="field full"><label for="medName">MEDICINE NAME</label><input id="medName" placeholder="e.g. Vitamin D" required maxlength="70"></div>
+      <div class="field"><label for="medTime">REMINDER TIME</label><input id="medTime" type="time" required></div>
+      <div class="field"><label for="medAmount">DOSE PER TIME</label><input id="medAmount" type="number" min=".25" step=".25" placeholder="1" required></div>
+      <div class="field"><label for="medStock">CURRENT STOCK</label><input id="medStock" type="number" min="0" step=".25" placeholder="20" required></div>
+      <div class="field"><label for="medExpiry">EXPIRY DATE</label><input id="medExpiry" type="date" required></div>
+     </div>
+     <div class="form-actions"><button type="button" class="small-btn" id="cancelForm">Cancel</button><button class="primary" type="submit">Save medicine</button></div>
+    </form>
+    <div class="notice">This version supports one reminder time per medicine each day. For reliable alerts, keep the app open; calendar export can add a recurring event to your calendar.</div>
+   </div>
+  </section>
+  <aside>
+   <div class="panel">
+    <div class="panel-head"><div class="calendar-title"><div><h3>Reminder calendar</h3><p class="sub">Your daily medicine plan</p></div></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+    <div class="month-label" id="monthLabel"></div>
+    <div class="cal-grid" id="calendar"></div>
+    <div class="agenda"><h4 id="agendaTitle">Today's reminders</h4><div id="agendaList"></div></div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>Quick tips</h3><p class="sub">A little reminder for your routine</p></div>✨</div>
+    <p style="font-size:12px;color:#687287;line-height:1.7;margin:0">• Keep your medicine list updated.<br>• Check expiry dates regularly.<br>• Follow the dosage advised by your healthcare professional.</p>
+   </div>
+  </aside>
+ </div>
+ <div class="footer">MoneKorai • A reminder tool, not a medical advice service.</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='medcheck-list', $=id=>document.getElementById(id);
+let meds=[];try{meds=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){meds=[]}
+let selectedDate=new Date(), editingId=null, lastNotified='';
+const pad=n=>String(n).padStart(2,'0'), dateKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let today=dateKey(new Date());
+function newDayCheck(){const k=dateKey(new Date());if(k!==today){today=k;selectedDate=new Date();render()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(meds))}
+function uid(){return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function isDone(m){return m.takenOn===today}
+function render(){
+ const now=new Date(), hour=now.getHours();$('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+' 👋';
+ $('datePill').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ const done=meds.filter(isDone).length, alerts=meds.filter(m=>Number(m.stock)<=Number(m.amount)*5||m.expiry<today).length;
+ $('totalStat').textContent=meds.length;$('doseStat').textContent=meds.length;$('doneStat').textContent=done;$('doseSub').textContent=meds.length+' scheduled today';$('alertStat').textContent=alerts;
+ const list=$('medList');list.innerHTML='';
+ if(!meds.length){list.innerHTML='<div class="empty"><b>Nothing scheduled yet</b>Add your first medicine to build your daily reminder plan.</div>'}
+ [...meds].sort((a,b)=>a.time.localeCompare(b.time)).forEach(m=>{
+  const low=Number(m.stock)<=Number(m.amount)*5, expired=m.expiry<today, taken=isDone(m);
+  const el=document.createElement('article');el.className='med';
+  el.innerHTML=`<div class="med-icon">💊</div><div><h4>${safe(m.name)}</h4><div class="meta">⏰ ${safe(m.time)} &nbsp;·&nbsp; Dose ${safe(m.amount)} &nbsp;·&nbsp; Stock ${safe(m.stock)}<br>Expiry: ${safe(m.expiry)}</div>${expired?'<div class="alert danger">Expired — check before use</div>':low?'<div class="alert">Low stock — consider a refill</div>':''}</div><div class="med-actions"><button class="small-btn ${taken?'done':''}" data-action="taken" data-id="${safe(m.id)}">${taken?'✓ Taken':'Mark taken'}</button><button class="small-btn" data-action="edit" data-id="${safe(m.id)}">Edit</button><button class="small-btn del" data-action="delete" data-id="${safe(m.id)}">Delete</button></div>`;
+  list.appendChild(el);
+ });
+ renderCalendar();
+}
+function openForm(m){editingId=m?.id||null;$('formPanel').hidden=false;$('formTitle').textContent=m?'Edit medicine':'Add a medicine';$('medName').value=m?.name||'';$('medTime').value=m?.time||'08:00';$('medAmount').value=m?.amount??1;$('medStock').value=m?.stock??'';$('medExpiry').value=m?.expiry||'';$('formPanel').scrollIntoView({behavior:'smooth',block:'center'});}
+function closeForm(){$('formPanel').hidden=true;$('medicineForm').reset();editingId=null}
+$('showForm').onclick=()=>openForm();$('closeForm').onclick=closeForm;$('cancelForm').onclick=closeForm;
+$('medicineForm').onsubmit=e=>{e.preventDefault();const data={name:$('medName').value.trim(),time:$('medTime').value,amount:Number($('medAmount').value),stock:Number($('medStock').value),expiry:$('medExpiry').value};
+ if(!data.name||!data.time||!data.expiry||data.amount<=0||data.stock<0)return toast('Please check the medicine details.');
+ if(editingId){const m=meds.find(x=>x.id===editingId);Object.assign(m,data)}else meds.push({...data,id:uid(),takenOn:'',used:0});
+ persist();closeForm();render();toast('Medicine saved successfully.');
+};
+$('medList').onclick=e=>{const b=e.target.closest('button[data-action]');if(!b)return;const m=meds.find(x=>x.id===b.dataset.id);if(!m)return;
+ if(b.dataset.action==='taken'){if(m.takenOn===today){m.stock=Number(m.stock)+Number(m.used||0);m.takenOn='';m.used=0;toast('Dose marked as not taken.')}else{m.used=Math.min(Number(m.amount),Number(m.stock));m.stock=Math.max(0,Number(m.stock)-m.used);m.takenOn=today;toast('Dose marked as taken.')}persist();render()}
+ if(b.dataset.action==='edit')openForm(m);
+ if(b.dataset.action==='delete'&&confirm('Delete '+m.name+'?')){meds=meds.filter(x=>x.id!==m.id);persist();render();toast('Medicine deleted.')}
+};
+function renderCalendar(){
+ const y=selectedDate.getFullYear(),mo=selectedDate.getMonth(),first=new Date(y,mo,1),start=(first.getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+ $('monthLabel').textContent=selectedDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const cal=$('calendar');cal.innerHTML='';['M','T','W','T','F','S','S'].forEach(x=>{const d=document.createElement('div');d.className='weekday';d.textContent=x;cal.appendChild(d)});
+ for(let i=0;i<42;i++){const n=i-start+1,dt=new Date(y,mo,n),key=dateKey(dt),valid=n>0&&n<=days,el=document.createElement('button');el.className='day'+(!valid?' muted':'')+(key===today?' today':'')+(valid&&meds.length?' has':'')+(key===dateKey(selectedDate)?' selected':'');el.textContent=valid?n:'';if(valid){el.onclick=()=>{selectedDate=dt;renderCalendar()};if(meds.length){const dot=document.createElement('i');dot.className='dot';el.appendChild(dot)}}cal.appendChild(el);if(i>=start+days-1&&i>=34)break}
+ const key=dateKey(selectedDate),isToday=key===today;$('agendaTitle').textContent=(isToday?"Today's":selectedDate.toLocaleDateString('en-US',{month:'short',day:'numeric'})+"'s")+' reminders';
+ const agenda=$('agendaList');agenda.innerHTML='';
+ if(!meds.length){agenda.innerHTML='<div class="sub">Add medicines to see your schedule here.</div>';return}
+ [...meds].sort((a,b)=>a.time.localeCompare(b.time)).forEach(m=>{const row=document.createElement('div');row.className='agenda-item';row.innerHTML=`<span>💊 ${safe(m.name)}</span><span>${safe(m.time)} ${isToday&&m.takenOn===today?'· ✓ Taken':''}</span>`;agenda.appendChild(row)});
+}
+$('prevMonth').onclick=()=>{selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()-1,1);renderCalendar()};
+$('nextMonth').onclick=()=>{selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,1);renderCalendar()};
+function escICS(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function exportICS(){if(!meds.length)return toast('Add a medicine before exporting.');const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');let events='';meds.forEach(m=>{const [hh,mm]=m.time.split(':').map(Number),start=new Date();start.setHours(hh,mm,0,0);const end=new Date(start.getTime()+5*60000),fmt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';events+=`BEGIN:VEVENT\r\nUID:${m.id}@monekorai\r\nDTSTAMP:${stamp}\r\nDTSTART:${fmt(start)}\r\nDTEND:${fmt(end)}\r\nRRULE:FREQ=DAILY\r\nSUMMARY:${escICS('Medicine: '+m.name)}\r\nDESCRIPTION:${escICS('Dose: '+m.amount+'. Please follow prescribed instructions.')}\r\nEND:VEVENT\r\n`});
+ const blob=new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//MoneKorai//Medicine Reminder//EN\r\nCALSCALE:GREGORIAN\r\n'+events+'END:VCALENDAR\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MoneKorai-reminders.ics';a.click();URL.revokeObjectURL(url);toast('Calendar file created. Import it into your calendar app.')}
+$('icsBtn').onclick=exportICS;
+async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications.');return}const p=await Notification.requestPermission();if(p==='granted'){toast('Alerts enabled while MoneKorai is open.');$('notifyBtn').textContent='🔔 Alerts enabled'}else toast('Notification permission was not granted.')}
+$('notifyBtn').onclick=enableNotifications;
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),key=dateKey(now),minute=pad(now.getHours())+':'+pad(now.getMinutes());meds.forEach(m=>{const token=key+'-'+m.id+'-'+minute;if(m.time===minute&&m.takenOn!==key&&lastNotified!==token){lastNotified=token;const title='Medicine reminder: '+m.name,body='It is time for your scheduled dose ('+m.amount+').';if('serviceWorker'in navigator&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'icon-192.png',tag:token}))}else new Notification(title,{body,icon:'icon-192.png'})}})}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();checkReminders();setInterval(()=>{newDayCheck();checkReminders()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();render();checkReminders()}});
+</script>
+</body></html>
